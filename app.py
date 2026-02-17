@@ -21,18 +21,6 @@ workflow.set_entry_point("load_profile")
 # After loading profile, go to chatbot
 workflow.add_edge("load_profile", "chatbot")
 
-# After chatbot, we want to analyze feedback in parallel or sequence. 
-# For simplicity, we'll do it sequentially here: Chatbot response -> User sees it -> (Next turn) -> ... 
-# Wait, the feedback analyzer needs to run AFTER the bot responds to the PREVIOUS message, 
-# or likely we want to analyze the CURRENT interaction.
-# 
-# Correction: The feedback loop typically happens when the user REPLIES to the bot.
-# But for this graph, let's assume a single execution per user turn.
-# 1. User sends message
-# 2. Load Profile
-# 3. Chatbot generates response
-# 4. (Optional) Analyzer runs on the exchange to see if we should update for NEXT time.
-#    Since we want to learn *from this interaction*, we run the analyzer after the chatbot.
 
 workflow.add_edge("chatbot", "feedback_analyzer")
 
